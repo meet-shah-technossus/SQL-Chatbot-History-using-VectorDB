@@ -1,0 +1,90 @@
+{
+  "application": {
+    "name": "GuideLabs",
+    "domain": "Person-to-person feedback and personal growth tracking platform",
+    "description": "GuideLabs supports feedback analytics and feedback-related improvement guidance. Users can track behaviors, brand attributes, and receive feedback from evaluators."
+  },
+  "supported_question_patterns": [
+    "Summarize feedback over a time range",
+    "List behaviors associated with feedback",
+    "Aggregate feedback by behavior or brand",
+    "Filter feedback by sentiment",
+    "Get feedback summaries including behavior, comments, brands, and evaluator relationships",
+    "Follow-up questions that reference previous context",
+    "Drill-down questions about specific attributes from prior queries",
+    "Questions asking 'why' when referring to sentiment or feedback patterns in conversation context",
+    "Content guidance and improvement recommendations"
+  ],
+  "unsupported_question_patterns": [
+    "Questions unrelated to feedback analytics or personal improvement guidance",
+    "Standalone 'why' questions without conversation context",
+    "External data queries (e.g., 'What's the weather?')",
+    "Predictions or forecasting",
+    "Causal analysis without data reference"
+  ],
+  "conversation_rules": {
+    "follow_up_questions": {
+      "description": "Questions that reference previous conversation context are ALWAYS valid if the previous question was valid",
+      "examples": [
+        "After 'Show feedback from last 15 days' → 'What about comments?' is VALID",
+        "After 'Show feedback from last 15 days' → 'Why were users unhappy?' is VALID",
+        "After 'List negative feedback' → 'What behaviors caused this?' is VALID"
+      ],
+      "indicators": [
+        "Pronouns referring to previous results (this, that, these, those)",
+        "Partial references (comments, behaviors, users, brands) that inherit context",
+        "'Why' questions that ask about patterns/sentiment in previously queried data",
+        "Drill-down questions following a broader query"
+      ]
+    }
+  },
+  "core_entities": {
+    "user": {
+      "description": "A registered individual who receives feedback and tracks personal development.",
+      "primary_identifier": "user_id",
+      "relationships": [
+        "evaluators",
+        "behaviors",
+        "brands",
+        "feedback"
+      ]
+    },
+    "feedback": {
+      "description": "Input submitted by evaluators through feedback requests.",
+      "characteristics": [
+        "Submitted by evaluators with defined relationships to users",
+        "Can include behavior feedback and brand feedback",
+        "Associated with sentiment analysis",
+        "Includes comments and structured ratings"
+      ]
+    },
+    "behavior": {
+      "description": "Focus areas that users select for improvement.",
+      "characteristics": [
+        "Users set targets for behaviors",
+        "Evaluators provide feedback on behaviors",
+        "Behaviors have categories and descriptions"
+      ]
+    },
+    "brand": {
+      "description": "Brand attributes that define how users want to be perceived.",
+      "characteristics": [
+        "Users select brand attributes to work on",
+        "Evaluators provide feedback on brand perception",
+        "Linked to personal branding and reputation"
+      ]
+    }
+  },
+  "validation_rules": [
+    "Use ONLY provided tables and joins from the schema",
+    "Do NOT assume missing data or tables",
+    "Do NOT include is_active filters in output - assume all domain tables automatically filter is_active = 1",
+    "Only include filters that are explicitly requested by the user",
+    "This system supports feedback analytics and feedback-related improvement guidance ONLY",
+    "Questions unrelated to feedback analytics or personal improvement are INVALID",
+    "For invalid questions, clearly state in reason_if_invalid that the question is outside supported scope",
+    "When asked for feedback or summary of feedback, ensure all feedback data (behavior, comments, brands, evaluator relation) is considered",
+    "If date range filter is requested, provide exact start and end date from request timestamp context",
+    "Do NOT resolve relative time phrases into absolute dates at intent level"
+  ]
+}

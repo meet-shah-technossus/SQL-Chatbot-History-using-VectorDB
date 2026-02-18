@@ -1,0 +1,49 @@
+{
+  "intent_output_schema": {
+    "is_valid": {
+      "type": "boolean"
+    },
+    "intent_type": {
+      "type": "string",
+      "allowed_values": [
+        "summary",
+        "aggregation",
+        "sentiment_analysis",
+        "list_entities",
+        "invalid"
+      ]
+    },
+    "target_entity": {
+      "type": "string"
+    },
+    "filters": {
+      "time_range": {
+        "type": "string"
+      },
+      "behavior": {
+        "type": "string"
+      },
+      "sentiment": {
+        "type": "string",
+        "allowed_values": [
+          "positive",
+          "neutral",
+          "negative"
+        ]
+      }
+    },
+    "reason_if_invalid": {
+      "type": "string"
+    },
+    "confidence_score": {
+      "type": "number",
+      "range": "0.0 - 1.0",
+      "description": "Model confidence in intent classification."
+    }
+  },
+  "strict_rules": [
+    "Response must strictly follow the defined JSON schema.",
+    "No additional fields allowed.",
+    "No natural language explanation outside JSON."
+  ]
+}

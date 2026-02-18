@@ -1,0 +1,455 @@
+{
+  "tables": [
+    {
+      "table_name": "mst_behaviors",
+      "table_type": "master",
+      "primary_key": "behavior_id",
+      "semantic_role": "This is a master table that defines all possible behaviors that users can select as focus areas.",
+      "default_sort": {
+        "column": "created_date",
+        "direction": "DESC"
+      },
+      "columns": {
+        "behavior_id": {
+          "db_column": "behavior_id",
+          "data_type": "int",
+          "semantic_meaning": "Unique identifier for a behavior.",
+          "queryable": true,
+          "selectable": true
+        },
+        "title": {
+          "db_column": "title",
+          "data_type": "nvarchar",
+          "semantic_meaning": "Display name of the behavior.",
+          "queryable": true,
+          "selectable": true
+        },
+        "short_description": {
+          "db_column": "short_description",
+          "data_type": "nvarchar",
+          "semantic_meaning": "Brief explanation of the behavior.",
+          "queryable": false,
+          "selectable": true
+        },
+        "long_description": {
+          "db_column": "long_description",
+          "data_type": "nvarchar",
+          "semantic_meaning": "Detailed explanation of the behavior.",
+          "queryable": false,
+          "selectable": true
+        },
+        "category_name": {
+          "db_column": "category_name",
+          "data_type": "nvarchar",
+          "semantic_meaning": "High-level category of the behavior.",
+          "queryable": true,
+          "selectable": true
+        },
+        "behaviour_category": {
+          "db_column": "behaviour_category",
+          "data_type": "varchar",
+          "semantic_meaning": "Internal behavior grouping.",
+          "queryable": true,
+          "selectable": true
+        },
+        "is_active": {
+          "db_column": "is_active",
+          "data_type": "bit",
+          "semantic_meaning": "Whether the behavior is active.",
+          "queryable": true,
+          "selectable": false
+        },
+        "created_date": {
+          "db_column": "created_date",
+          "data_type": "datetime2",
+          "semantic_meaning": "When the behavior was created.",
+          "queryable": false,
+          "selectable": true
+        },
+        "modified_date": {
+          "db_column": "modified_date",
+          "data_type": "datetime2",
+          "semantic_meaning": "Last modification timestamp.",
+          "queryable": false,
+          "selectable": true
+        }
+      }
+    },
+
+    {
+      "table_name": "trn_user_behaviors",
+      "table_type": "transaction",
+      "primary_key": "user_behavior_id",
+      "semantic_role": "Stores user-specific behavior selections, targets, and progress. These are the behaviors that will be used in feedbacks.",
+      "default_sort": {
+        "column": "modified_date",
+        "direction": "DESC"
+      },
+      "columns": {
+        "user_behavior_id": {
+          "db_column": "user_behavior_id",
+          "data_type": "int",
+          "semantic_meaning": "Unique identifier for user-behavior mapping.",
+          "queryable": false,
+          "selectable": false
+        },
+        "user_id": {
+          "db_column": "user_id",
+          "data_type": "int",
+          "semantic_meaning": "User who owns the behavior.",
+          "queryable": true,
+          "selectable": false
+        },
+        "behavior_id": {
+          "db_column": "behavior_id",
+          "data_type": "int",
+          "semantic_meaning": "Linked behavior identifier.",
+          "queryable": true,
+          "selectable": true
+        },
+        "target_set": {
+          "db_column": "target_set",
+          "data_type": "int",
+          "semantic_meaning": "Target percentage set by the user.",
+          "queryable": false,
+          "selectable": true
+        },
+        "target_achieved": {
+          "db_column": "target_achieved",
+          "data_type": "int",
+          "semantic_meaning": "Current achieved percentage.",
+          "queryable": false,
+          "selectable": true
+        },
+        "is_focus": {
+          "db_column": "is_focus",
+          "data_type": "bit",
+          "semantic_meaning": "Whether this behavior is currently a focus area.",
+          "queryable": true,
+          "selectable": false
+        },
+        "created_date": {
+          "db_column": "created_date",
+          "data_type": "datetime2",
+          "semantic_meaning": "When the user selected the behavior.",
+          "queryable": false,
+          "selectable": true
+        },
+        "modified_date": {
+          "db_column": "modified_date",
+          "data_type": "datetime2",
+          "semantic_meaning": "Last update timestamp.",
+          "queryable": false,
+          "selectable": true
+        }
+      }
+    },
+
+    {
+      "table_name": "trn_evaluators",
+      "table_type": "transaction",
+      "primary_key": "evaluator_id",
+      "semantic_role": "Core transaction table capturing all feedback submissions from evaluators to users.",
+      "default_sort": {
+        "column": "submitted_date",
+        "direction": "DESC"
+      },
+      "columns": {
+        "evaluator_id": {
+          "db_column": "evaluator_id",
+          "data_type": "int",
+          "semantic_meaning": "Unique identifier for each evaluator record.",
+          "queryable": true,
+          "selectable": true
+        },
+        "user_id": {
+          "db_column": "user_id",
+          "data_type": "int",
+          "semantic_meaning": "The user who received this feedback.",
+          "queryable": true,
+          "selectable": false
+        },
+        "relationship_id": {
+          "db_column": "relationship_id",
+          "data_type": "int",
+          "semantic_meaning": "Defines the relationship of the evaluator to the user.",
+          "queryable": true,
+          "selectable": true
+        },
+        "feedback_id": {
+          "db_column": "feedback_id",
+          "data_type": "int",
+          "semantic_meaning": "Type of feedback requested.",
+          "queryable": true,
+          "selectable": true
+        },
+        "submitted_date": {
+          "db_column": "submitted_date",
+          "data_type": "datetime2",
+          "semantic_meaning": "When the feedback was submitted.",
+          "queryable": true,
+          "selectable": true
+        },
+        "is_active": {
+          "db_column": "is_active",
+          "data_type": "bit",
+          "semantic_meaning": "Whether the evaluator record is active.",
+          "queryable": true,
+          "selectable": false
+        },
+        "created_date": {
+          "db_column": "created_date",
+          "data_type": "datetime2",
+          "semantic_meaning": "When the evaluator was created.",
+          "queryable": false,
+          "selectable": true
+        }
+      }
+    },
+
+    {
+      "table_name": "trn_behavior_feedback",
+      "table_type": "transaction",
+      "primary_key": "behavior_feedback_id",
+      "semantic_role": "Stores behavior-specific feedback provided by evaluators.",
+      "columns": {
+        "behavior_feedback_id": {
+          "db_column": "behavior_feedback_id",
+          "data_type": "int",
+          "semantic_meaning": "Unique identifier for behavior feedback.",
+          "queryable": false,
+          "selectable": false
+        },
+        "evaluator_id": {
+          "db_column": "evaluator_id",
+          "data_type": "int",
+          "semantic_meaning": "Links to the evaluator record.",
+          "queryable": true,
+          "selectable": true
+        },
+        "user_behavior_id": {
+          "db_column": "user_behavior_id",
+          "data_type": "int",
+          "semantic_meaning": "Links to user's selected behavior.",
+          "queryable": true,
+          "selectable": true
+        },
+        "comments": {
+          "db_column": "comments",
+          "data_type": "nvarchar",
+          "semantic_meaning": "Feedback comments about the behavior.",
+          "queryable": false,
+          "selectable": true
+        },
+        "sentiment": {
+          "db_column": "sentiment",
+          "data_type": "varchar",
+          "semantic_meaning": "Overall sentiment: positive, neutral, negative.",
+          "queryable": true,
+          "selectable": true
+        }
+      }
+    },
+
+    {
+      "table_name": "trn_brand_feedback",
+      "table_type": "transaction",
+      "primary_key": "brand_feedback_id",
+      "semantic_role": "Stores brand-specific feedback provided by evaluators.",
+      "columns": {
+        "brand_feedback_id": {
+          "db_column": "brand_feedback_id",
+          "data_type": "int",
+          "semantic_meaning": "Unique identifier for brand feedback.",
+          "queryable": false,
+          "selectable": false
+        },
+        "evaluator_id": {
+          "db_column": "evaluator_id",
+          "data_type": "int",
+          "semantic_meaning": "Links to the evaluator record.",
+          "queryable": true,
+          "selectable": true
+        },
+        "user_brand_id": {
+          "db_column": "user_brand_id",
+          "data_type": "int",
+          "semantic_meaning": "Links to user's selected brand attribute.",
+          "queryable": true,
+          "selectable": true
+        },
+        "comments": {
+          "db_column": "comments",
+          "data_type": "nvarchar",
+          "semantic_meaning": "Feedback comments about the brand attribute.",
+          "queryable": false,
+          "selectable": true
+        },
+        "sentiment": {
+          "db_column": "sentiment",
+          "data_type": "varchar",
+          "semantic_meaning": "Overall sentiment: positive, neutral, negative.",
+          "queryable": true,
+          "selectable": true
+        }
+      }
+    },
+
+    {
+      "table_name": "trn_user_brands",
+      "table_type": "transaction",
+      "primary_key": "user_brand_id",
+      "semantic_role": "Stores user-specific brand attribute selections.",
+      "columns": {
+        "user_brand_id": {
+          "db_column": "user_brand_id",
+          "data_type": "int",
+          "semantic_meaning": "Unique identifier for user-brand mapping.",
+          "queryable": false,
+          "selectable": false
+        },
+        "user_id": {
+          "db_column": "user_id",
+          "data_type": "int",
+          "semantic_meaning": "User who owns the brand attribute.",
+          "queryable": true,
+          "selectable": false
+        },
+        "brand_id": {
+          "db_column": "brand_id",
+          "data_type": "int",
+          "semantic_meaning": "Linked brand identifier.",
+          "queryable": true,
+          "selectable": true
+        },
+        "is_active": {
+          "db_column": "is_active",
+          "data_type": "bit",
+          "semantic_meaning": "Whether this brand is active for the user.",
+          "queryable": true,
+          "selectable": false
+        }
+      }
+    },
+
+    {
+      "table_name": "mst_brands",
+      "table_type": "master",
+      "primary_key": "brand_id",
+      "semantic_role": "Master table defining all possible brand attributes.",
+      "columns": {
+        "brand_id": {
+          "db_column": "brand_id",
+          "data_type": "int",
+          "semantic_meaning": "Unique identifier for a brand attribute.",
+          "queryable": true,
+          "selectable": true
+        },
+        "title": {
+          "db_column": "title",
+          "data_type": "nvarchar",
+          "semantic_meaning": "Display name of the brand attribute.",
+          "queryable": true,
+          "selectable": true
+        },
+        "description": {
+          "db_column": "description",
+          "data_type": "nvarchar",
+          "semantic_meaning": "Explanation of the brand attribute.",
+          "queryable": false,
+          "selectable": true
+        },
+        "is_active": {
+          "db_column": "is_active",
+          "data_type": "bit",
+          "semantic_meaning": "Whether the brand is active.",
+          "queryable": true,
+          "selectable": false
+        }
+      }
+    },
+
+    {
+      "table_name": "mst_relationship_type",
+      "table_type": "master",
+      "primary_key": "relationship_id",
+      "semantic_role": "Defines relationship types between evaluators and users (e.g., peer, manager, direct report).",
+      "columns": {
+        "relationship_id": {
+          "db_column": "relationship_id",
+          "data_type": "int",
+          "semantic_meaning": "Unique identifier for relationship type.",
+          "queryable": true,
+          "selectable": true
+        },
+        "relationship_name": {
+          "db_column": "relationship_name",
+          "data_type": "nvarchar",
+          "semantic_meaning": "Name of the relationship type.",
+          "queryable": true,
+          "selectable": true
+        }
+      }
+    },
+
+    {
+      "table_name": "mst_feedback_type",
+      "table_type": "master",
+      "primary_key": "feedback_id",
+      "semantic_role": "Defines types of feedback that can be requested.",
+      "columns": {
+        "feedback_id": {
+          "db_column": "feedback_id",
+          "data_type": "int",
+          "semantic_meaning": "Unique identifier for feedback type.",
+          "queryable": true,
+          "selectable": true
+        },
+        "feedback_name": {
+          "db_column": "feedback_name",
+          "data_type": "nvarchar",
+          "semantic_meaning": "Name of the feedback type.",
+          "queryable": true,
+          "selectable": true
+        }
+      }
+    },
+
+    {
+      "table_name": "trn_user_details",
+      "table_type": "transaction",
+      "primary_key": "user_id",
+      "semantic_role": "Stores user profile and account information.",
+      "columns": {
+        "user_id": {
+          "db_column": "user_id",
+          "data_type": "int",
+          "semantic_meaning": "Unique identifier for a user.",
+          "queryable": true,
+          "selectable": true
+        },
+        "user_name": {
+          "db_column": "user_name",
+          "data_type": "nvarchar",
+          "semantic_meaning": "Display name of the user.",
+          "queryable": true,
+          "selectable": true
+        },
+        "email": {
+          "db_column": "email",
+          "data_type": "nvarchar",
+          "semantic_meaning": "User email address.",
+          "queryable": true,
+          "selectable": true
+        },
+        "is_active": {
+          "db_column": "is_active",
+          "data_type": "bit",
+          "semantic_meaning": "Whether the user account is active.",
+          "queryable": true,
+          "selectable": false
+        }
+      }
+    }
+  ]
+}

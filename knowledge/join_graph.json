@@ -1,0 +1,130 @@
+{
+  "description": "Defines allowed joins between tables and their semantic meaning for feedback analytics.",
+  "joins": [
+    {
+      "join_id": "evaluator_to_user",
+      "left_table": "trn_evaluators",
+      "right_table": "trn_user_details",
+      "join_type": "INNER",
+      "cardinality": "N:1",
+      "enabled": true,
+      "on": {
+        "left_column": "user_id",
+        "right_column": "user_id"
+      },
+      "semantic_meaning": "Links evaluator record to the user who received the feedback."
+    },
+
+    {
+      "join_id": "evaluator_to_relationship_type",
+      "left_table": "trn_evaluators",
+      "right_table": "mst_relationship_type",
+      "join_type": "LEFT",
+      "cardinality": "N:1",
+      "enabled": true,
+      "on": {
+        "left_column": "relationship_id",
+        "right_column": "relationship_id"
+      },
+      "semantic_meaning": "Defines the relationship of the evaluator to the user."
+    },
+
+    {
+      "join_id": "evaluator_to_feedback_type",
+      "left_table": "trn_evaluators",
+      "right_table": "mst_feedback_type",
+      "join_type": "INNER",
+      "cardinality": "N:1",
+      "enabled": true,
+      "on": {
+        "left_column": "feedback_id",
+        "right_column": "feedback_id"
+      },
+      "semantic_meaning": "Defines the type of feedback requested from the evaluator."
+    },
+
+    {
+      "join_id": "evaluator_to_behavior_feedback",
+      "left_table": "trn_evaluators",
+      "right_table": "trn_behavior_feedback",
+      "join_type": "LEFT",
+      "cardinality": "1:N",
+      "enabled": true,
+      "on": {
+        "left_column": "evaluator_id",
+        "right_column": "evaluator_id"
+      },
+      "semantic_meaning": "Links evaluator to behavior feedback entries (if any)."
+    },
+
+    {
+      "join_id": "behavior_feedback_to_user_behavior",
+      "left_table": "trn_behavior_feedback",
+      "right_table": "trn_user_behaviors",
+      "join_type": "LEFT",
+      "cardinality": "N:1",
+      "enabled": true,
+      "on": {
+        "left_column": "user_behavior_id",
+        "right_column": "user_behavior_id"
+      },
+      "semantic_meaning": "Links behavior feedback to the user's selected behavior."
+    },
+
+    {
+      "join_id": "user_behavior_to_behavior_master",
+      "left_table": "trn_user_behaviors",
+      "right_table": "mst_behaviors",
+      "join_type": "LEFT",
+      "cardinality": "N:1",
+      "enabled": true,
+      "on": {
+        "left_column": "behavior_id",
+        "right_column": "behavior_id"
+      },
+      "semantic_meaning": "Provides behavior title and category for user-selected behavior."
+    },
+
+    {
+      "join_id": "evaluator_to_brand_feedback",
+      "left_table": "trn_evaluators",
+      "right_table": "trn_brand_feedback",
+      "join_type": "LEFT",
+      "cardinality": "1:N",
+      "enabled": true,
+      "on": {
+        "left_column": "evaluator_id",
+        "right_column": "evaluator_id"
+      },
+      "semantic_meaning": "Links evaluator to brand feedback entries (if any)."
+    },
+
+    {
+      "join_id": "brand_feedback_to_user_brand",
+      "left_table": "trn_brand_feedback",
+      "right_table": "trn_user_brands",
+      "join_type": "LEFT",
+      "cardinality": "N:1",
+      "enabled": true,
+      "on": {
+        "left_column": "user_brand_id",
+        "right_column": "user_brand_id"
+      },
+      "semantic_meaning": "Links brand feedback to the user's selected brand attribute."
+    },
+
+    {
+      "join_id": "user_brand_to_brand_master",
+      "left_table": "trn_user_brands",
+      "right_table": "mst_brands",
+      "join_type": "LEFT",
+      "cardinality": "N:1",
+      "enabled": true,
+      "on": {
+        "left_column": "brand_id",
+        "right_column": "brand_id"
+      },
+      "semantic_meaning": "Provides brand name and metadata."
+    }
+  ]
+}

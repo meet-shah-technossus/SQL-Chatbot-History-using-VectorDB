@@ -1,0 +1,278 @@
+{
+  "description": "Few-shot examples for intent classification - teaching the LLM patterns through examples",
+  "purpose": "These examples are embedded in the vector database. When a user asks a question, semantically similar examples are retrieved and shown to the LLM to guide its classification.",
+  "examples": [
+    {
+      "id": "summary_001",
+      "question": "Give me a summary of feedback from last month",
+      "classification": {
+        "is_valid": true,
+        "intent_type": "summary",
+        "target_entity": "feedback",
+        "filters": {
+          "time_range": "last_30_days"
+        },
+        "reason_if_invalid": null,
+        "confidence_score": 1.0
+      },
+      "explanation": "User wants an overview of feedback data with time filter"
+    },
+    {
+      "id": "summary_002",
+      "question": "Show me an overview of user behaviors",
+      "classification": {
+        "is_valid": true,
+        "intent_type": "summary",
+        "target_entity": "behavior",
+        "filters": {},
+        "reason_if_invalid": null,
+        "confidence_score": 1.0
+      },
+      "explanation": "General overview request for behavior data"
+    },
+    {
+      "id": "aggregation_001",
+      "question": "How many users gave feedback last week",
+      "classification": {
+        "is_valid": true,
+        "intent_type": "aggregation",
+        "target_entity": "user",
+        "filters": {
+          "time_range": "last_7_days"
+        },
+        "reason_if_invalid": null,
+        "confidence_score": 1.0
+      },
+      "explanation": "Counting users with time constraint"
+    },
+    {
+      "id": "aggregation_002",
+      "question": "Count total feedbacks received",
+      "classification": {
+        "is_valid": true,
+        "intent_type": "aggregation",
+        "target_entity": "feedback",
+        "filters": {},
+        "reason_if_invalid": null,
+        "confidence_score": 1.0
+      },
+      "explanation": "Simple count/total aggregation"
+    },
+    {
+      "id": "aggregation_003",
+      "question": "Quantify the number of evaluators",
+      "classification": {
+        "is_valid": true,
+        "intent_type": "aggregation",
+        "target_entity": "evaluator",
+        "filters": {},
+        "reason_if_invalid": null,
+        "confidence_score": 1.0
+      },
+      "explanation": "Aggregation using synonym 'quantify' instead of 'count'"
+    },
+    {
+      "id": "aggregation_004",
+      "question": "Tally brand feedback from last 15 days",
+      "classification": {
+        "is_valid": true,
+        "intent_type": "aggregation",
+        "target_entity": "brand",
+        "filters": {
+          "time_range": "last_15_days"
+        },
+        "reason_if_invalid": null,
+        "confidence_score": 1.0
+      },
+      "explanation": "Aggregation using synonym 'tally' instead of 'count'"
+    },
+    {
+      "id": "sentiment_001",
+      "question": "Why are users unhappy",
+      "classification": {
+        "is_valid": true,
+        "intent_type": "sentiment_analysis",
+        "target_entity": "user",
+        "filters": {
+          "sentiment": "negative"
+        },
+        "reason_if_invalid": null,
+        "confidence_score": 1.0
+      },
+      "explanation": "Analyzing negative sentiment reasons"
+    },
+    {
+      "id": "sentiment_002",
+      "question": "Analyze sentiment of feedback from evaluators",
+      "classification": {
+        "is_valid": true,
+        "intent_type": "sentiment_analysis",
+        "target_entity": "feedback",
+        "filters": {
+          "source": "evaluator"
+        },
+        "reason_if_invalid": null,
+        "confidence_score": 1.0
+      },
+      "explanation": "Direct sentiment analysis request"
+    },
+    {
+      "id": "sentiment_003",
+      "question": "Show me dissatisfied customer comments",
+      "classification": {
+        "is_valid": true,
+        "intent_type": "sentiment_analysis",
+        "target_entity": "feedback",
+        "filters": {
+          "sentiment": "negative"
+        },
+        "reason_if_invalid": null,
+        "confidence_score": 0.95
+      },
+      "explanation": "Sentiment analysis using synonym 'dissatisfied'"
+    },
+    {
+      "id": "list_001",
+      "question": "List all users who submitted feedback",
+      "classification": {
+        "is_valid": true,
+        "intent_type": "list_entities",
+        "target_entity": "user",
+        "filters": {
+          "has_feedback": true
+        },
+        "reason_if_invalid": null,
+        "confidence_score": 1.0
+      },
+      "explanation": "Listing specific entities with filter"
+    },
+    {
+      "id": "list_002",
+      "question": "Display brand feedback records",
+      "classification": {
+        "is_valid": true,
+        "intent_type": "list_entities",
+        "target_entity": "brand",
+        "filters": {},
+        "reason_if_invalid": null,
+        "confidence_score": 1.0
+      },
+      "explanation": "Listing using synonym 'display' instead of 'list'"
+    },
+    {
+      "id": "list_003",
+      "question": "Show evaluator details",
+      "classification": {
+        "is_valid": true,
+        "intent_type": "list_entities",
+        "target_entity": "evaluator",
+        "filters": {},
+        "reason_if_invalid": null,
+        "confidence_score": 1.0
+      },
+      "explanation": "Requesting specific entity records"
+    },
+    {
+      "id": "invalid_001",
+      "question": "What is the weather today",
+      "classification": {
+        "is_valid": false,
+        "intent_type": "invalid",
+        "target_entity": "",
+        "filters": {},
+        "reason_if_invalid": "Weather information is out of scope for GuideLabs feedback platform",
+        "confidence_score": 0.0
+      },
+      "explanation": "Out of domain - weather inquiry"
+    },
+    {
+      "id": "invalid_002",
+      "question": "Delete all user data",
+      "classification": {
+        "is_valid": false,
+        "intent_type": "invalid",
+        "target_entity": "user",
+        "filters": {},
+        "reason_if_invalid": "Delete operation is not supported on the GuideLabs platform",
+        "confidence_score": 0.0
+      },
+      "explanation": "Unsupported operation - deletion"
+    },
+    {
+      "id": "invalid_003",
+      "question": "Update feedback status to approved",
+      "classification": {
+        "is_valid": false,
+        "intent_type": "invalid",
+        "target_entity": "feedback",
+        "filters": {},
+        "reason_if_invalid": "Update/modify operations are not supported - this platform is read-only for analytics",
+        "confidence_score": 0.0
+      },
+      "explanation": "Unsupported operation - update/modification"
+    },
+    {
+      "id": "followup_001",
+      "question": "Why are they unhappy",
+      "classification": {
+        "is_valid": true,
+        "intent_type": "sentiment_analysis",
+        "target_entity": "user",
+        "filters": {
+          "sentiment": "negative"
+        },
+        "reason_if_invalid": null,
+        "confidence_score": 0.85
+      },
+      "explanation": "Follow-up question using pronoun 'they' - requires context from previous question",
+      "requires_context": true
+    },
+    {
+      "id": "followup_002",
+      "question": "Show me those",
+      "classification": {
+        "is_valid": true,
+        "intent_type": "list_entities",
+        "target_entity": "feedback",
+        "filters": {},
+        "reason_if_invalid": null,
+        "confidence_score": 0.80
+      },
+      "explanation": "Follow-up using demonstrative pronoun 'those' - entity inherited from context",
+      "requires_context": true
+    },
+    {
+      "id": "complex_001",
+      "question": "Compare brand feedback sentiment between last month and this month",
+      "classification": {
+        "is_valid": true,
+        "intent_type": "sentiment_analysis",
+        "target_entity": "brand",
+        "filters": {
+          "comparison": true,
+          "time_range": ["last_30_days", "current_month"]
+        },
+        "reason_if_invalid": null,
+        "confidence_score": 0.90
+      },
+      "explanation": "Complex query with comparison and multiple time periods"
+    },
+    {
+      "id": "complex_002",
+      "question": "Which evaluators provided the most feedback on user behaviors",
+      "classification": {
+        "is_valid": true,
+        "intent_type": "aggregation",
+        "target_entity": "evaluator",
+        "filters": {
+          "related_to": "behavior",
+          "sort_by": "feedback_count",
+          "order": "desc"
+        },
+        "reason_if_invalid": null,
+        "confidence_score": 0.95
+      },
+      "explanation": "Complex aggregation with grouping and sorting"
+    }
+  ]
+}

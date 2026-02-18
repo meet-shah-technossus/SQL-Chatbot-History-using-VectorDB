@@ -1,0 +1,160 @@
+{
+  "intent_categories": [
+    {
+      "intent": "summary",
+      "description": "User wants a summary or overview of data",
+      "examples": [
+        "Give me a summary of feedback",
+        "Overview of product ratings",
+        "Show me user statistics"
+      ],
+      "supported": true
+    },
+    {
+      "intent": "sentiment_analysis",
+      "description": "User wants sentiment-related insights",
+      "examples": [
+        "What's the sentiment for Brand X?",
+        "How do users feel about this product?",
+        "Show negative feedback trends"
+      ],
+      "supported": true
+    },
+    {
+      "intent": "aggregation",
+      "description": "User wants aggregated metrics (count, average, sum)",
+      "examples": [
+        "Average rating per brand",
+        "Total feedback count",
+        "How many users registered last month?"
+      ],
+      "supported": true
+    },
+    {
+      "intent": "filtering",
+      "description": "User wants to filter data by specific criteria",
+      "examples": [
+        "Show feedback from users in USA",
+        "Products with rating above 4",
+        "Feedback submitted in January"
+      ],
+      "supported": true
+    },
+    {
+      "intent": "comparison",
+      "description": "User wants to compare entities",
+      "examples": [
+        "Compare Brand A and Brand B",
+        "Which product has better ratings?",
+        "User behavior in 2025 vs 2024"
+      ],
+      "supported": true
+    },
+    {
+      "intent": "trend_analysis",
+      "description": "User wants temporal trends or time-series analysis",
+      "examples": [
+        "Feedback trends over the last 6 months",
+        "How has sentiment changed over time?",
+        "User growth trends"
+      ],
+      "supported": true
+    }
+  ],
+
+  "invalid_question_patterns": [
+    {
+      "pattern": "personal_data_access",
+      "description": "Requests for personal user information like emails or passwords",
+      "examples": [
+        "Show me user emails",
+        "What is John's password?",
+        "Give me contact details"
+      ],
+      "reason": "Privacy violation - email is not selectable"
+    },
+    {
+      "pattern": "out_of_scope_domain",
+      "description": "Questions not related to feedback analytics domain",
+      "examples": [
+        "What's the weather today?",
+        "Calculate mortgage rates",
+        "Recommend a movie"
+      ],
+      "reason": "Outside supported domain"
+    },
+    {
+      "pattern": "data_modification",
+      "description": "Requests to modify, delete, or insert data",
+      "examples": [
+        "Delete negative feedback",
+        "Update user ratings",
+        "Add new product"
+      ],
+      "reason": "System is read-only for queries"
+    },
+    {
+      "pattern": "unsupported_relationships",
+      "description": "Queries requiring unsupported table joins",
+      "examples": [
+        "Show user behavior per brand",
+        "Direct user-brand relationships"
+      ],
+      "reason": "No valid join path exists"
+    },
+    {
+      "pattern": "ambiguous_intent",
+      "description": "Questions too vague to determine clear intent",
+      "examples": [
+        "Show me something",
+        "What do you have?",
+        "Tell me about data"
+      ],
+      "reason": "Insufficient specificity"
+    }
+  ],
+
+  "output_format_rules": {
+    "valid_response": {
+      "status": "valid",
+      "intent": "<one of: summary, sentiment_analysis, aggregation, filtering, comparison, trend_analysis>",
+      "confidence": "<high|medium|low>",
+      "reasoning": "<brief explanation of why this is valid>"
+    },
+    "invalid_response": {
+      "status": "invalid",
+      "intent": "none",
+      "reason": "<specific reason from invalid_question_patterns>",
+      "suggestion": "<optional: how to rephrase the question>"
+    },
+    "ambiguous_response": {
+      "status": "ambiguous",
+      "intent": "unclear",
+      "reason": "<what is unclear>",
+      "clarification_needed": "<what information is needed>"
+    }
+  },
+
+  "validation_rules": [
+    {
+      "rule": "domain_relevance",
+      "description": "Question must relate to feedback, users, products, brands, or behavior"
+    },
+    {
+      "rule": "intent_clarity",
+      "description": "Intent must be identifiable (summary, aggregation, filtering, etc.)"
+    },
+    {
+      "rule": "privacy_compliance",
+      "description": "Must not request non-selectable fields like email"
+    },
+    {
+      "rule": "read_only",
+      "description": "Must not request data modification operations"
+    },
+    {
+      "rule": "valid_relationships",
+      "description": "Required joins must exist in the join graph"
+    }
+  ]
+}

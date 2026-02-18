@@ -1,0 +1,74 @@
+{
+  "tables": [
+    {
+      "table_name": "users",
+      "description": "Contains registered user information and demographics",
+      "semantic_meaning": "Represents customers who provide feedback and interact with the system",
+      "columns": [
+        {"name": "user_id", "type": "INTEGER", "description": "Unique identifier for each user", "queryable": true, "selectable": true},
+        {"name": "name", "type": "TEXT", "description": "Full name of the user", "queryable": true, "selectable": true},
+        {"name": "email", "type": "TEXT", "description": "User's email address", "queryable": false, "selectable": false, "reason": "Privacy constraint"},
+        {"name": "registration_date", "type": "DATE", "description": "Date when user registered", "queryable": true, "selectable": true},
+        {"name": "country", "type": "TEXT", "description": "User's country of residence", "queryable": true, "selectable": true},
+        {"name": "age_group", "type": "TEXT", "description": "User's age bracket (18-25, 26-35, etc.)", "queryable": true, "selectable": true}
+      ],
+      "primary_key": "user_id"
+    },
+    {
+      "table_name": "feedback",
+      "description": "Customer feedback submissions including ratings and comments",
+      "semantic_meaning": "Core entity representing customer opinions and satisfaction levels",
+      "columns": [
+        {"name": "feedback_id", "type": "INTEGER", "description": "Unique identifier for each feedback entry", "queryable": true, "selectable": true},
+        {"name": "user_id", "type": "INTEGER", "description": "ID of user who submitted feedback", "queryable": true, "selectable": true},
+        {"name": "product_id", "type": "INTEGER", "description": "ID of product being reviewed", "queryable": true, "selectable": true},
+        {"name": "rating", "type": "INTEGER", "description": "Numerical rating (1-5 scale)", "queryable": true, "selectable": true},
+        {"name": "comment", "type": "TEXT", "description": "Textual feedback comment", "queryable": true, "selectable": true},
+        {"name": "sentiment_score", "type": "FLOAT", "description": "Sentiment analysis score (-1 to 1)", "queryable": true, "selectable": true},
+        {"name": "feedback_date", "type": "DATE", "description": "Date feedback was submitted", "queryable": true, "selectable": true},
+        {"name": "category", "type": "TEXT", "description": "Feedback category (quality, service, delivery, etc.)", "queryable": true, "selectable": true}
+      ],
+      "primary_key": "feedback_id"
+    },
+    {
+      "table_name": "products",
+      "description": "Product catalog with details and metadata",
+      "semantic_meaning": "Items being reviewed and rated by customers",
+      "columns": [
+        {"name": "product_id", "type": "INTEGER", "description": "Unique identifier for each product", "queryable": true, "selectable": true},
+        {"name": "product_name", "type": "TEXT", "description": "Name of the product", "queryable": true, "selectable": true},
+        {"name": "brand_id", "type": "INTEGER", "description": "ID of brand that owns the product", "queryable": true, "selectable": true},
+        {"name": "category", "type": "TEXT", "description": "Product category", "queryable": true, "selectable": true},
+        {"name": "price", "type": "FLOAT", "description": "Product price", "queryable": true, "selectable": true},
+        {"name": "launch_date", "type": "DATE", "description": "Date product was launched", "queryable": true, "selectable": true}
+      ],
+      "primary_key": "product_id"
+    },
+    {
+      "table_name": "brands",
+      "description": "Brand information and metadata",
+      "semantic_meaning": "Companies that produce products being reviewed",
+      "columns": [
+        {"name": "brand_id", "type": "INTEGER", "description": "Unique identifier for each brand", "queryable": true, "selectable": true},
+        {"name": "brand_name", "type": "TEXT", "description": "Name of the brand", "queryable": true, "selectable": true},
+        {"name": "country_of_origin", "type": "TEXT", "description": "Country where brand originated", "queryable": true, "selectable": true},
+        {"name": "founded_year", "type": "INTEGER", "description": "Year brand was founded", "queryable": true, "selectable": true}
+      ],
+      "primary_key": "brand_id"
+    },
+    {
+      "table_name": "user_behavior",
+      "description": "User interaction and engagement tracking",
+      "semantic_meaning": "Behavioral data showing how users interact with the system",
+      "columns": [
+        {"name": "behavior_id", "type": "INTEGER", "description": "Unique identifier for behavior event", "queryable": true, "selectable": true},
+        {"name": "user_id", "type": "INTEGER", "description": "ID of user performing action", "queryable": true, "selectable": true},
+        {"name": "action_type", "type": "TEXT", "description": "Type of action performed (click, view, etc.)", "queryable": true, "selectable": true},
+        {"name": "timestamp", "type": "DATETIME", "description": "When action occurred", "queryable": true, "selectable": true},
+        {"name": "session_duration", "type": "INTEGER", "description": "Duration of session in seconds", "queryable": true, "selectable": true},
+        {"name": "clicks", "type": "INTEGER", "description": "Number of clicks in session", "queryable": true, "selectable": true}
+      ],
+      "primary_key": "behavior_id"
+    }
+  ]
+}

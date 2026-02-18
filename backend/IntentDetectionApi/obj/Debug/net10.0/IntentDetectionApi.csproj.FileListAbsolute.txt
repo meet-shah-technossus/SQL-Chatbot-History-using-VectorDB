@@ -32,3 +32,4 @@ C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\obj
 C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\obj\Debug\net10.0\IntentDetectionApi.pdb
 C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\obj\Debug\net10.0\IntentDetectionApi.genruntimeconfig.cache
 C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\obj\Debug\net10.0\ref\IntentDetectionApi.dll
+C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\obj\Debug\net10.0\IntentDetectionApi.sourcelink.json

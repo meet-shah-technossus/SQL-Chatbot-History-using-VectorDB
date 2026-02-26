@@ -1,24 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Dell\\SQL_ChatBot_History_Using_Vector_DB\\backend\\IntentDetectionApi\\IntentDetectionApi.csproj": {}
+    "/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/IntentDetectionApi.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Dell\\SQL_ChatBot_History_Using_Vector_DB\\backend\\IntentDetectionApi\\IntentDetectionApi.csproj": {
+    "/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/IntentDetectionApi.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Dell\\SQL_ChatBot_History_Using_Vector_DB\\backend\\IntentDetectionApi\\IntentDetectionApi.csproj",
+        "projectUniqueName": "/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/IntentDetectionApi.csproj",
         "projectName": "IntentDetectionApi",
-        "projectPath": "C:\\Users\\Dell\\SQL_ChatBot_History_Using_Vector_DB\\backend\\IntentDetectionApi\\IntentDetectionApi.csproj",
-        "packagesPath": "C:\\Users\\Dell\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Dell\\SQL_ChatBot_History_Using_Vector_DB\\backend\\IntentDetectionApi\\obj\\",
+        "projectPath": "/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/IntentDetectionApi.csproj",
+        "packagesPath": "/Users/technossus/.nuget/packages/",
+        "outputPath": "/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/obj/",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\Dell\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config"
+          "/Users/technossus/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
@@ -72,7 +68,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.102/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.103/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.AspNetCore": "(,10.0.32767]",
             "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",

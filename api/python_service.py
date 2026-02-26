@@ -77,7 +77,7 @@ from config import (
     INTENT_LLM_MODEL,
     COLLECTION_NAME,
     TOP_K_RESULTS,
-    QUANTIZATION_BITS
+    USE_OLLAMA
 )
 
 # Initialize FastAPI app
@@ -101,6 +101,7 @@ class IntentValidationRequest(BaseModel):
     question: str
     top_k: Optional[int] = TOP_K_RESULTS
     session_id: Optional[str] = None  # For tracking conversation history
+    conversation_history: Optional[List[Dict[str, Any]]] = None  # Explicit conversation history
 
 class IntentValidationResponse(BaseModel):
     is_valid: bool
@@ -140,7 +141,7 @@ async def startup_event():
             intent_llm_model=INTENT_LLM_MODEL,
             collection_name=COLLECTION_NAME,
             top_k=TOP_K_RESULTS,
-            quantization_bits=QUANTIZATION_BITS
+            use_ollama=USE_OLLAMA
         )
         print("✓ Intent Validator ready")
     except Exception as e:
@@ -200,14 +201,18 @@ async def validate_intent(request: IntentValidationRequest):
         session_id = session_store.get_or_create_session(request.session_id)
         print(f"[SESSION] Using session_id: {session_id}")
         print(f"[SESSION] Request session_id was: {request.session_id}")
-        print(f"[SESSION] Sessions in store: {list(session_store.sessions.keys())}")
         
-        # Get conversation history
-        conversation_history = session_store.get_history(session_id)
-        print(f"[SESSION] Retrieved history length: {len(conversation_history)}")
+        # Get conversation history - use explicit history if provided, otherwise use session store
+        if request.conversation_history is not None:
+            conversation_history = request.conversation_history
+            print(f"[SESSION] Using EXPLICIT conversation history ({len(conversation_history)} items)")
+        else:
+            conversation_history = session_store.get_history(session_id)
+            print(f"[SESSION] Using SESSION STORE history ({len(conversation_history)} items)")
+        
         if conversation_history:
             for i, item in enumerate(conversation_history):
-                print(f"[SESSION]   History[{i}]: {item['question']} -> Valid={item['is_valid']}")
+                print(f"[SESSION]   History[{i}]: {item.get('question', 'N/A')} -> Valid={item.get('is_valid', False)}")
         
         # Override top_k if provided
         original_top_k = validator.top_k

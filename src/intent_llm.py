@@ -2,92 +2,29 @@
 Intent Classification using Local LLM (Llama 3.2-3B-Instruct) with semantic learning
 Fully semantic approach - no hardcoded rules, learns from few-shot examples in vector DB
 """
-import torch
+import ollama
 import json
 import re
 from datetime import datetime
-from transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig
 from typing import Dict, Any, Optional
-import os
 
 
 class IntentLLM:
     """Llama 3.2-3B-Instruct model for intent classification with follow-up support"""
     
-    def __init__(self, model_name: str, quantization_bits: int = 4):
+    def __init__(self, model_name: str, use_ollama: bool = True):
         """
-        Initialize Intent LLM
+        Initialize Intent LLM using Ollama
         
         Args:
-            model_name: HuggingFace model identifier
-            quantization_bits: Quantization level (4 or 8)
+            model_name: Ollama model identifier (e.g., "llama3.2:3b")
+            use_ollama: Whether to use Ollama (always True for this version)
         """
         self.model_name = model_name
-        self.device = "cuda" if torch.cuda.is_available() else "cpu"
+        self.use_ollama = use_ollama
         
-        # Get HuggingFace token from environment
-        hf_token = os.getenv('HF_TOKEN')
-        if not hf_token:
-            print("Warning: HF_TOKEN not found in environment. Gated models may fail.")
-        
-        print(f"Initializing Intent LLM: {model_name}")
-        print(f"Device: {self.device}")
-        
-        # Configure 4-bit quantization (always use on GPU to reduce memory)
-        if self.device == "cuda":
-            quantization_config = BitsAndBytesConfig(
-                load_in_4bit=True,
-                bnb_4bit_compute_dtype=torch.float16,
-                bnb_4bit_use_double_quant=True,
-                bnb_4bit_quant_type="nf4"
-            )
-            device_map = "auto"
-            max_mem = {0: "3.5GB", "cpu": "8GB"}  # Limit GPU to 3.5GB for RTX 3050
-            dtype = torch.float16
-            print("Using 4-bit quantization (NF4) on GPU")
-        else:
-            quantization_config = None
-            device_map = None
-            max_mem = None
-            dtype = torch.float32
-            print("⚠️ Running on CPU without quantization (will be very slow)")
-            print("   Consider installing CUDA for GPU acceleration")
-        
-        # Load tokenizer
-        print("Loading tokenizer...")
-        self.tokenizer = AutoTokenizer.from_pretrained(
-            model_name,
-            token=hf_token
-        )
-        
-        # Set pad token if not exists
-        if self.tokenizer.pad_token is None:
-            self.tokenizer.pad_token = self.tokenizer.eos_token
-        
-        # Load model with memory optimization
-        print("Loading model (this may take a moment)...")
-        load_kwargs = {
-            "quantization_config": quantization_config,
-            "device_map": device_map,
-            "torch_dtype": dtype,
-            "low_cpu_mem_usage": True,
-            "token": hf_token
-        }
-        
-        if max_mem is not None:
-            load_kwargs["max_memory"] = max_mem
-        
-        self.model = AutoModelForCausalLM.from_pretrained(
-            model_name,
-            **load_kwargs
-        )
-        
-        # Move to device if not using device_map
-        if device_map is None and self.device != "cpu":
-            self.model = self.model.to(self.device)
-        
-        self.model.eval()
-        print("✓ Model loaded successfully")
+        print(f"Initializing Intent LLM with Ollama: {model_name}")
+        print("✓ Using Ollama - model will be loaded on first inference")
     
     def build_prompt(self, user_question: str, semantic_context: str, conversation_history: list = None, request_time = None) -> str:
         """
@@ -120,8 +57,9 @@ class IntentLLM:
         fifteen_days_ago = (now - timedelta(days=15)).strftime("%Y-%m-%d")
         thirty_days_ago = (now - timedelta(days=30)).strftime("%Y-%m-%d")
         
-        # Build conversation context
+        # Build conversation context - THIS GOES AT TOP OF PROMPT FOR MAXIMUM ATTENTION
         conversation_section = ""
+        has_context = False
         if conversation_history:
             last_valid = None
             for prev in reversed(conversation_history):
@@ -130,19 +68,40 @@ class IntentLLM:
                     break
             
             if last_valid:
-                conversation_section = f"\n\nPREVIOUS QUESTION CONTEXT:\n"
-                conversation_section += f"Question: {last_valid['question']}\n"
-                if last_valid.get('target_entity'):
-                    conversation_section += f"Entity: {last_valid['target_entity']}\n"
-                if last_valid.get('intent_type'):
-                    conversation_section += f"Intent: {last_valid['intent_type']}\n"
-                if last_valid.get('filters'):
-                    conversation_section += f"Filters: {json.dumps(last_valid['filters'])}\n"
-                conversation_section += "\nIf the current question uses pronouns (they, those, it) or is vague, inherit context from above.\n"
+                has_context = True
+                conversation_section = f"""
+🔴 🔴 🔴 CRITICAL: CONVERSATION CONTEXT EXISTS 🔴 🔴 🔴
+
+Previous Question: "{last_valid['question']}"
+Previous Entity: {last_valid.get('target_entity', 'N/A')}
+Previous Intent: {last_valid.get('intent_type', 'N/A')}
+Previous Filters: {json.dumps(last_valid.get('filters', {}))}
+
+✅ RULE FOR CURRENT QUESTION:
+If the current question uses pronouns (they, those, it, them, that, these) OR is vague/incomplete,
+it is VALID because it inherits context from the previous question above.
+
+Example: If previous was about "feedback" and current asks "What about the comments",
+the current question is VALID and inherits entity "feedback".
+
+🔴 🔴 🔴 DO NOT MARK FOLLOW-UP QUESTIONS AS INVALID 🔴 🔴 🔴
+"""
+        
+        if not has_context:
+            conversation_section = f"""
+🔴 🔴 🔴 ATTENTION: NO PRIOR CONTEXT 🔴 🔴 🔴
+
+This is the FIRST question in the conversation.
+
+❌ RULE FOR CURRENT QUESTION:
+If the question uses pronouns (they, those, it, them, that, these) OR is vague/incomplete,
+it MUST be marked as INVALID because there is no context to inherit from.
+"""
         
         prompt = f"""<|begin_of_text|><|start_header_id|>system<|end_header_id|>
 
-You are an intent classifier for GuideLabs feedback platform. Learn from the examples provided below.
+You are an intent classifier for GuideLabs feedback platform.
+{conversation_section}
 
 CURRENT DATE/TIME:
 - Date: {current_date} ({current_day})
@@ -167,17 +126,23 @@ IMPORTANT INSTRUCTIONS:
 2. Questions about feedback/users/behaviors/evaluators/brands are VALID
 3. Questions about weather, sports, deletion, updates are INVALID
 4. Use semantic understanding, not keyword matching
-5. For follow-up questions with pronouns, use context from previous question
-6. Output MUST be valid JSON with ALL required fields
+5. Output MUST be valid JSON with ALL required fields
+
+JSON FORMAT REQUIREMENTS:
+- Use lowercase for booleans: true or false (NOT True/False)
+- Use empty string "" for null/empty target_entity (NOT null)
+- Use null only for reason_if_invalid when is_valid is true
+- All string values must be in double quotes
+- Example: {{"is_valid": false, "target_entity": "", "reason_if_invalid": "Some reason"}}
 
 KNOWLEDGE BASE (includes examples to learn from):
 {semantic_context}
-{conversation_section}
+
 <|eot_id|><|start_header_id|>user<|end_header_id|>
 
 Question: {user_question}
 
-Classify this question by learning from the examples above. Output valid JSON with: is_valid, intent_type, target_entity, filters, reason_if_invalid, confidence_score
+Classify this question by learning from the examples above. Output ONLY valid JSON (lowercase booleans, no null for strings) with: is_valid, intent_type, target_entity, filters, reason_if_invalid, confidence_score
 <|eot_id|><|start_header_id|>assistant<|end_header_id|>
 
 {{"""
@@ -186,7 +151,7 @@ Classify this question by learning from the examples above. Output valid JSON wi
     
     def generate(self, prompt: str, max_new_tokens: int = 150, temperature: float = 0.1) -> str:
         """
-        Generate response from the model
+        Generate completion from prompt using Ollama
         
         Args:
             prompt: Input prompt
@@ -194,58 +159,61 @@ Classify this question by learning from the examples above. Output valid JSON wi
             temperature: Sampling temperature
             
         Returns:
-            Generated text (JSON only)
+            Generated text (assistant response only)
         """
-        inputs = self.tokenizer(
-            prompt,
-            return_tensors="pt",
-            truncation=True,
-            max_length=2048
-        )
-        
-        if self.device == "cuda":
-            inputs = {k: v.to(self.device) for k, v in inputs.items()}
-        
-        with torch.no_grad():
-            outputs = self.model.generate(
-                **inputs,
-                max_new_tokens=max_new_tokens,
-                temperature=temperature,
-                do_sample=temperature > 0,
-                pad_token_id=self.tokenizer.pad_token_id,
-                eos_token_id=self.tokenizer.eos_token_id,
-                # Stop at common JSON end patterns
-                stopping_criteria=None
+        try:
+            print(f"\n{'='*60}")
+            print(f"************************* PROMPT SENT TO OLLAMA: *************************************")
+            print(f"{'='*60}")
+            print(prompt)
+            print(f"{'='*60}\n")
+            
+            response = ollama.generate(
+                model=self.model_name,
+                prompt=prompt,
+                options={
+                    'temperature': temperature,
+                    'num_predict': max_new_tokens,
+                }
             )
-        
-        # Decode the full response
-        full_response = self.tokenizer.decode(outputs[0], skip_special_tokens=False)
-        
-        # Extract just the assistant's response (after the last header)
-        if "<|start_header_id|>assistant<|end_header_id|>" in full_response:
-            response = full_response.split("<|start_header_id|>assistant<|end_header_id|>")[-1]
-            response = response.replace("<|eot_id|>", "").strip()
-        else:
-            # Fallback for non-chat models
-            response = full_response[len(self.tokenizer.decode(inputs['input_ids'][0], skip_special_tokens=False)):].strip()
-        
-        # Extract JSON only (everything from first { to matching })
-        if '{' in response:
-            start = response.index('{')
-            # Find the matching closing brace
-            brace_count = 0
-            end = start
-            for i in range(start, len(response)):
-                if response[i] == '{':
-                    brace_count += 1
-                elif response[i] == '}':
-                    brace_count -= 1
-                    if brace_count == 0:
-                        end = i + 1
-                        break
-            response = response[start:end]
-        
-        return response
+            
+            print(f"\n{'='*60}")
+            print(f"RAW OLLAMA RESPONSE (full):")
+            print(f"{'='*60}")
+            print(response)
+            print(f"{'='*60}\n")
+            
+            # Extract the response text
+            response_text = response['response'].strip()
+            
+            print(f"\n{'='*60}")
+            print(f"EXTRACTED RESPONSE TEXT:")
+            print(f"{'='*60}")
+            print(response_text)
+            print(f"{'='*60}\n")
+            
+            # Extract JSON only (everything from first { to matching })
+            if '{' in response_text:
+                start = response_text.index('{')
+                # Find the matching closing brace
+                brace_count = 0
+                end = start
+                for i in range(start, len(response_text)):
+                    if response_text[i] == '{':
+                        brace_count += 1
+                    elif response_text[i] == '}':
+                        brace_count -= 1
+                        if brace_count == 0:
+                            end = i + 1
+                            break
+                response_text = response_text[start:end]
+            
+            return response_text
+            
+        except Exception as e:
+            print(f"Error generating with Ollama: {e}")
+            return '{"is_valid": false, "intent_type": "invalid", "reason_if_invalid": "Model generation failed"}'
+
     
     def parse_json_response(self, response: str) -> Dict[str, Any]:
         """

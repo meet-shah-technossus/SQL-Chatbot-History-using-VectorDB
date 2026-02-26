@@ -273,6 +273,84 @@
         "confidence_score": 0.95
       },
       "explanation": "Complex aggregation with grouping and sorting"
+    },
+    {
+      "id": "invalid_004",
+      "question": "What about the comments",
+      "classification": {
+        "is_valid": false,
+        "intent_type": "invalid",
+        "target_entity": "",
+        "filters": {},
+        "reason_if_invalid": "Question is too vague and lacks context. Please specify what action you want (show, count, analyze) and which comments (brand feedback, behavior feedback, etc.)",
+        "confidence_score": 0.0
+      },
+      "explanation": "Vague question without clear intent or entity - no action specified"
+    },
+    {
+      "id": "invalid_005",
+      "question": "Tell me about those",
+      "classification": {
+        "is_valid": false,
+        "intent_type": "invalid",
+        "target_entity": "",
+        "filters": {},
+        "reason_if_invalid": "Question uses pronoun 'those' without prior context. Please specify what entity you're referring to.",
+        "confidence_score": 0.0
+      },
+      "explanation": "Pronoun reference without conversation context - cannot determine entity"
+    },
+    {
+      "id": "invalid_006",
+      "question": "How about them",
+      "classification": {
+        "is_valid": false,
+        "intent_type": "invalid",
+        "target_entity": "",
+        "filters": {},
+        "reason_if_invalid": "Question is ambiguous - please specify what you want to know about which entity.",
+        "confidence_score": 0.0
+      },
+      "explanation": "Vague pronoun question without context"
+    },
+    {
+      "id": "invalid_007",
+      "question": "Show me",
+      "classification": {
+        "is_valid": false,
+        "intent_type": "invalid",
+        "target_entity": "",
+        "filters": {},
+        "reason_if_invalid": "Incomplete question - please specify what you want to see (feedbacks, users, evaluators, behaviors, etc.)",
+        "confidence_score": 0.0
+      },
+      "explanation": "Incomplete question missing the target entity"
+    },
+    {
+      "id": "invalid_008",
+      "question": "What do you think",
+      "classification": {
+        "is_valid": false,
+        "intent_type": "invalid",
+        "target_entity": "",
+        "filters": {},
+        "reason_if_invalid": "Question is too vague. Please ask a specific question about feedback, users, evaluators, or behaviors.",
+        "confidence_score": 0.0
+      },
+      "explanation": "Vague conversational question without clear data intent"
+    },
+    {
+      "id": "invalid_009",
+      "question": "More details",
+      "classification": {
+        "is_valid": false,
+        "intent_type": "invalid",
+        "target_entity": "",
+        "filters": {},
+        "reason_if_invalid": "Incomplete request - please specify what details you need about which entity.",
+        "confidence_score": 0.0
+      },
+      "explanation": "Fragment without clear intent or entity"
     }
   ]
 }

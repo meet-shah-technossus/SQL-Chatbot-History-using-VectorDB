@@ -10,8 +10,8 @@ VECTOR_DB_DIR = PROJECT_ROOT / "vector_db"
 
 # Model Configuration
 EMBEDDING_MODEL = "all-MiniLM-L6-v2"  # Fast, lightweight embeddings
-INTENT_LLM_MODEL = "meta-llama/Llama-3.2-3B-Instruct"  # 3B params instruction-tuned
-QUANTIZATION_BITS = 4  # 4-bit quantization
+INTENT_LLM_MODEL = "llama3.1:8b"  # Ollama model (8B - better reasoning)
+USE_OLLAMA = True  # Use Ollama instead of HuggingFace
 
 # Vector Search Configuration
 TOP_K_RESULTS = 5  # Number of semantic chunks to retrieve

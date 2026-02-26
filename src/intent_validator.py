@@ -17,7 +17,7 @@ class IntentValidator:
         intent_llm_model: str,
         collection_name: str,
         top_k: int = 5,
-        quantization_bits: int = 4
+        use_ollama: bool = True
     ):
         """
         Initialize Intent Validator
@@ -25,10 +25,10 @@ class IntentValidator:
         Args:
             vector_db_path: Path to ChromaDB storage
             embedding_model: Sentence-transformers model name
-            intent_llm_model: HuggingFace LLM model name
+            intent_llm_model: Ollama LLM model name
             collection_name: ChromaDB collection name
             top_k: Number of semantic chunks to retrieve
-            quantization_bits: LLM quantization level
+            use_ollama: Whether to use Ollama
         """
         print("Initializing Intent Validator...")
         
@@ -47,7 +47,7 @@ class IntentValidator:
         print("\n2. Loading Intent LLM...")
         self.intent_llm = IntentLLM(
             model_name=intent_llm_model,
-            quantization_bits=quantization_bits
+            use_ollama=use_ollama
         )
         
         self.top_k = top_k

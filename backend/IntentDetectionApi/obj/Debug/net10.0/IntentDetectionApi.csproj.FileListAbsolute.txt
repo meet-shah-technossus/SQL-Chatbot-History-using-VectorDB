@@ -1,35 +1,70 @@
-C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\bin\Debug\net10.0\appsettings.Development.json
-C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\bin\Debug\net10.0\appsettings.json
-C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\bin\Debug\net10.0\package-lock.json
-C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\bin\Debug\net10.0\IntentDetectionApi.staticwebassets.endpoints.json
-C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\bin\Debug\net10.0\IntentDetectionApi.exe
-C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\bin\Debug\net10.0\IntentDetectionApi.deps.json
-C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\bin\Debug\net10.0\IntentDetectionApi.runtimeconfig.json
-C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\bin\Debug\net10.0\IntentDetectionApi.dll
-C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\bin\Debug\net10.0\IntentDetectionApi.pdb
-C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\bin\Debug\net10.0\Microsoft.AspNetCore.OpenApi.dll
-C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\bin\Debug\net10.0\Microsoft.OpenApi.dll
-C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\obj\Debug\net10.0\IntentDetectionApi.csproj.AssemblyReference.cache
-C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\obj\Debug\net10.0\rpswa.dswa.cache.json
-C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\obj\Debug\net10.0\IntentDetectionApi.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\obj\Debug\net10.0\IntentDetectionApi.AssemblyInfoInputs.cache
-C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\obj\Debug\net10.0\IntentDetectionApi.AssemblyInfo.cs
-C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\obj\Debug\net10.0\IntentDetectionApi.csproj.CoreCompileInputs.cache
-C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\obj\Debug\net10.0\IntentDetectionApi.MvcApplicationPartsAssemblyInfo.cs
-C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\obj\Debug\net10.0\IntentDetectionApi.MvcApplicationPartsAssemblyInfo.cache
-C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\obj\Debug\net10.0\rjimswa.dswa.cache.json
-C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\obj\Debug\net10.0\rjsmrazor.dswa.cache.json
-C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json
-C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\obj\Debug\net10.0\scopedcss\bundle\IntentDetectionApi.styles.css
-C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\obj\Debug\net10.0\staticwebassets.build.json
-C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\obj\Debug\net10.0\staticwebassets.build.json.cache
-C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\obj\Debug\net10.0\staticwebassets.development.json
-C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\obj\Debug\net10.0\staticwebassets.build.endpoints.json
-C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\obj\Debug\net10.0\swae.build.ex.cache
-C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\obj\Debug\net10.0\IntentDe.40D65F72.Up2Date
-C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\obj\Debug\net10.0\IntentDetectionApi.dll
-C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\obj\Debug\net10.0\refint\IntentDetectionApi.dll
-C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\obj\Debug\net10.0\IntentDetectionApi.pdb
-C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\obj\Debug\net10.0\IntentDetectionApi.genruntimeconfig.cache
-C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\obj\Debug\net10.0\ref\IntentDetectionApi.dll
-C:\Users\Dell\SQL_ChatBot_History_Using_Vector_DB\backend\IntentDetectionApi\obj\Debug\net10.0\IntentDetectionApi.sourcelink.json
+C:/Users/Dell/SQL_ChatBot_History_Using_Vector_DB/backend/IntentDetectionApi/bin/Debug/net10.0/appsettings.Development.json
+C:/Users/Dell/SQL_ChatBot_History_Using_Vector_DB/backend/IntentDetectionApi/bin/Debug/net10.0/appsettings.json
+C:/Users/Dell/SQL_ChatBot_History_Using_Vector_DB/backend/IntentDetectionApi/bin/Debug/net10.0/package-lock.json
+C:/Users/Dell/SQL_ChatBot_History_Using_Vector_DB/backend/IntentDetectionApi/bin/Debug/net10.0/IntentDetectionApi.staticwebassets.endpoints.json
+C:/Users/Dell/SQL_ChatBot_History_Using_Vector_DB/backend/IntentDetectionApi/bin/Debug/net10.0/IntentDetectionApi.exe
+C:/Users/Dell/SQL_ChatBot_History_Using_Vector_DB/backend/IntentDetectionApi/bin/Debug/net10.0/IntentDetectionApi.deps.json
+C:/Users/Dell/SQL_ChatBot_History_Using_Vector_DB/backend/IntentDetectionApi/bin/Debug/net10.0/IntentDetectionApi.runtimeconfig.json
+C:/Users/Dell/SQL_ChatBot_History_Using_Vector_DB/backend/IntentDetectionApi/bin/Debug/net10.0/IntentDetectionApi.dll
+C:/Users/Dell/SQL_ChatBot_History_Using_Vector_DB/backend/IntentDetectionApi/bin/Debug/net10.0/IntentDetectionApi.pdb
+C:/Users/Dell/SQL_ChatBot_History_Using_Vector_DB/backend/IntentDetectionApi/bin/Debug/net10.0/Microsoft.AspNetCore.OpenApi.dll
+C:/Users/Dell/SQL_ChatBot_History_Using_Vector_DB/backend/IntentDetectionApi/bin/Debug/net10.0/Microsoft.OpenApi.dll
+C:/Users/Dell/SQL_ChatBot_History_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/IntentDetectionApi.csproj.AssemblyReference.cache
+C:/Users/Dell/SQL_ChatBot_History_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/rpswa.dswa.cache.json
+C:/Users/Dell/SQL_ChatBot_History_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/IntentDetectionApi.GeneratedMSBuildEditorConfig.editorconfig
+C:/Users/Dell/SQL_ChatBot_History_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/IntentDetectionApi.AssemblyInfoInputs.cache
+C:/Users/Dell/SQL_ChatBot_History_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/IntentDetectionApi.AssemblyInfo.cs
+C:/Users/Dell/SQL_ChatBot_History_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/IntentDetectionApi.csproj.CoreCompileInputs.cache
+C:/Users/Dell/SQL_ChatBot_History_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/IntentDetectionApi.MvcApplicationPartsAssemblyInfo.cs
+C:/Users/Dell/SQL_ChatBot_History_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/IntentDetectionApi.MvcApplicationPartsAssemblyInfo.cache
+C:/Users/Dell/SQL_ChatBot_History_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/rjimswa.dswa.cache.json
+C:/Users/Dell/SQL_ChatBot_History_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/rjsmrazor.dswa.cache.json
+C:/Users/Dell/SQL_ChatBot_History_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/rjsmcshtml.dswa.cache.json
+C:/Users/Dell/SQL_ChatBot_History_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/scopedcss/bundle/IntentDetectionApi.styles.css
+C:/Users/Dell/SQL_ChatBot_History_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/staticwebassets.build.json
+C:/Users/Dell/SQL_ChatBot_History_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/staticwebassets.build.json.cache
+C:/Users/Dell/SQL_ChatBot_History_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/staticwebassets.development.json
+C:/Users/Dell/SQL_ChatBot_History_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/staticwebassets.build.endpoints.json
+C:/Users/Dell/SQL_ChatBot_History_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/swae.build.ex.cache
+C:/Users/Dell/SQL_ChatBot_History_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/IntentDe.40D65F72.Up2Date
+C:/Users/Dell/SQL_ChatBot_History_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/IntentDetectionApi.dll
+C:/Users/Dell/SQL_ChatBot_History_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/refint/IntentDetectionApi.dll
+C:/Users/Dell/SQL_ChatBot_History_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/IntentDetectionApi.pdb
+C:/Users/Dell/SQL_ChatBot_History_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/IntentDetectionApi.genruntimeconfig.cache
+C:/Users/Dell/SQL_ChatBot_History_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/ref/IntentDetectionApi.dll
+C:/Users/Dell/SQL_ChatBot_History_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/IntentDetectionApi.sourcelink.json
+/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/bin/Debug/net10.0/appsettings.Development.json
+/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/bin/Debug/net10.0/appsettings.json
+/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/bin/Debug/net10.0/package-lock.json
+/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/bin/Debug/net10.0/IntentDetectionApi.staticwebassets.endpoints.json
+/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/bin/Debug/net10.0/IntentDetectionApi
+/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/bin/Debug/net10.0/IntentDetectionApi.deps.json
+/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/bin/Debug/net10.0/IntentDetectionApi.runtimeconfig.json
+/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/bin/Debug/net10.0/IntentDetectionApi.dll
+/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/bin/Debug/net10.0/IntentDetectionApi.pdb
+/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/bin/Debug/net10.0/Microsoft.AspNetCore.OpenApi.dll
+/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/bin/Debug/net10.0/Microsoft.OpenApi.dll
+/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/IntentDetectionApi.csproj.AssemblyReference.cache
+/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/rpswa.dswa.cache.json
+/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/IntentDetectionApi.GeneratedMSBuildEditorConfig.editorconfig
+/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/IntentDetectionApi.AssemblyInfoInputs.cache
+/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/IntentDetectionApi.AssemblyInfo.cs
+/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/IntentDetectionApi.csproj.CoreCompileInputs.cache
+/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/IntentDetectionApi.MvcApplicationPartsAssemblyInfo.cs
+/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/IntentDetectionApi.MvcApplicationPartsAssemblyInfo.cache
+/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/IntentDetectionApi.sourcelink.json
+/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/rjimswa.dswa.cache.json
+/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/rjsmrazor.dswa.cache.json
+/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/rjsmcshtml.dswa.cache.json
+/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/scopedcss/bundle/IntentDetectionApi.styles.css
+/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/staticwebassets.build.json
+/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/staticwebassets.build.json.cache
+/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/staticwebassets.development.json
+/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/staticwebassets.build.endpoints.json
+/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/swae.build.ex.cache
+/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/IntentDe.40D65F72.Up2Date
+/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/IntentDetectionApi.dll
+/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/refint/IntentDetectionApi.dll
+/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/IntentDetectionApi.pdb
+/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/IntentDetectionApi.genruntimeconfig.cache
+/Users/technossus/Documents/Technossus Projects/SQL_ChatBot_History_Using_Vector_DB/SQL_Based_ChatBot_History_Saving_Using_Vector_DB/backend/IntentDetectionApi/obj/Debug/net10.0/ref/IntentDetectionApi.dll

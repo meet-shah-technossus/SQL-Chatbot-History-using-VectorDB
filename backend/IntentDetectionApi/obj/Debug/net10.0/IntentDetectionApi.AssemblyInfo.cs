@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("IntentDetectionApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3c28e38e793820d13d35f37f06025272edada76d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+03d4318a5462bb5a599ef0e376f909215e54828d")]
 [assembly: System.Reflection.AssemblyProductAttribute("IntentDetectionApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("IntentDetectionApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
